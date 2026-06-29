@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Downloader</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+  </head>
+  <body class="h-100">
+    <div class="page-shell">
+      <div class="animated-bg"></div>
+      <nav class="navbar navbar-expand-lg navbar-dark glass-nav">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <i class="fa-solid fa-download"></i>
+            <span>YT-Downloader</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="#features">Features</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#download">Download</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <main class="container py-5">
+        <section class="hero row align-items-center g-4 py-4">
+          <div class="col-lg-7">
+            <div class="hero-copy glass-card p-4 p-lg-5">
+              <div class="badge-pill mb-3">
+                <i class="fa-solid fa-bolt"></i>
+                Premium Media Downloads
+              </div>
+              <h1 class="display-4 fw-bold mb-3">Download your favorite videos in seconds.</h1>
+              <p class="lead mb-4">
+                Paste a YouTube link, choose your quality, and stream a file directly to your device with a modern experience built for desktop and Android.
+              </p>
+              <form id="metadata-form" class="row g-3">
+                {% csrf_token %}
+                <div class="col-12">
+                  <div class="input-group input-group-lg">
+                    <span class="input-group-text"><i class="fa-brands fa-youtube"></i></span>
+                    <input id="video-url" class="form-control" type="url" placeholder="Paste a YouTube URL" required />
+                    <button class="btn btn-primary px-4" type="submit">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                      Analyze
+                    </button>
+                  </div>
+                </div>
+              </form>
+              <div id="loading-state" class="d-none mt-4 text-center">
+                <div class="spinner-border text-light" role="status"></div>
+                <p class="mt-2 mb-0">Fetching video details...</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass-card p-4">
+              <img src="{% static 'images/hero-illustration.svg' %}" alt="Video downloader illustration" class="img-fluid rounded-4" />
+            </div>
+          </div>
+        </section>
+
+        <section id="download" class="row g-4 mt-2">
+          <div class="col-lg-8">
+            <div id="result-card" class="glass-card p-4 d-none">
+              <div class="row g-4 align-items-start">
+                <div class="col-md-5">
+                  <img id="thumbnail" class="img-fluid rounded-4 shadow" alt="Video thumbnail" />
+                </div>
+                <div class="col-md-7">
+                  <h3 id="video-title" class="fw-semibold mb-3"></h3>
+                  <div class="meta-list mb-3">
+                    <div><i class="fa-solid fa-clock"></i> <span id="duration"></span></div>
+                    <div><i class="fa-solid fa-user"></i> <span id="channel"></span></div>
+                    <div><i class="fa-solid fa-calendar"></i> <span id="upload-date"></span></div>
+                  </div>
+                  <div class="options-panel">
+                    <h5 class="mb-3">Video quality</h5>
+                    <div id="video-qualities" class="quality-grid"></div>
+                    <div id="download-progress" class="download-progress d-none" aria-live="polite">
+                      <svg viewBox="0 0 48 48" class="progress-ring">
+                        <circle class="track" cx="24" cy="24" r="20"></circle>
+                        <circle id="progress-circle" class="progress" cx="24" cy="24" r="20"></circle>
+                      </svg>
+                      <span id="progress-text" class="progress-text">0%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="glass-card p-4" id="features">
+              <h4 class="fw-semibold mb-3">Why choose Video Downloader?</h4>
+              <ul class="feature-list">
+                <li><i class="fa-solid fa-shield-halved"></i> Secure temporary downloads</li>
+                <li><i class="fa-solid fa-mobile-screen"></i> Mobile-friendly browsing experience</li>
+                <li><i class="fa-solid fa-rocket"></i> Lightning-fast metadata parsing</li>
+                <li><i class="fa-solid fa-broom"></i> Automatic cleanup after each transfer</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer mt-5 py-4">
+        <div class="container text-center text-muted">
+          <span>Developed by Ni3.</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="toast" class="toast align-items-center text-bg-dark border-0" role="alert">
+        <div class="d-flex">
+          <div id="toast-body" class="toast-body"></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/app.js' %}"></script>
+  </body>
+</html>
