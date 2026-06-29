@@ -19,9 +19,10 @@ body {
 }
 .page-shell { position: relative; min-height: 100vh; overflow-x: hidden; }
 .animated-bg {
-  position: absolute; inset: 0; pointer-events: none;
+  position: fixed; top: 0; left: 0; width: 100%; height: 100vh; pointer-events: none;
   background-image: radial-gradient(circle, rgba(255,255,255,0.16) 2px, transparent 2px);
   background-size: 24px 24px; opacity: 0.08; animation: drift 14s linear infinite;
+  z-index: -1;
 }
 @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-30px); } }
 .glass-nav, .glass-card {
