@@ -45,7 +45,19 @@ def get_video_metadata(url: str) -> dict[str, Any]:
         "no_warnings": True,
         "skip_download": True,
         "extract_flat": False,
-        "socket_timeout": 15,
+        "socket_timeout": 30,
+        "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        },
+        "youtube_include_dash_manifest": True,
+        "youtube_include_hls_manifest": True,
+        "format": "best",
+        "extractor_args": {
+            "youtube": {
+                "lang": ["en"],
+                "player_client": ["web"],
+            }
+        },
     }
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -122,8 +134,17 @@ def download_format(url: str, format_id: str, output_path: str) -> dict[str, Any
         "quiet": True,
         "no_warnings": True,
         "outtmpl": output_path,
-        "socket_timeout": 20,
+        "socket_timeout": 30,
         "format": format_id,
+        "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        },
+        "extractor_args": {
+            "youtube": {
+                "lang": ["en"],
+                "player_client": ["web"],
+            }
+        },
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         try:
@@ -147,8 +168,17 @@ def download_audio(url: str, output_path: str, bitrate: int) -> dict[str, Any]:
         "quiet": True,
         "no_warnings": True,
         "outtmpl": output_path,
-        "socket_timeout": 20,
+        "socket_timeout": 30,
         "format": "bestaudio/best",
+        "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        },
+        "extractor_args": {
+            "youtube": {
+                "lang": ["en"],
+                "player_client": ["web"],
+            }
+        },
         "postprocessors": [
             {
                 "key": "FFmpegExtractAudio",

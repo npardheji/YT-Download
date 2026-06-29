@@ -1,4 +1,5 @@
-Django
-yt-dlp
+Django>=4.2
+yt-dlp>=2024.1.1
 whitenoise
+ffmpeg-python
 
